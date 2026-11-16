@@ -33,7 +33,7 @@
     <div class="email-wrapper" style="border: 20px solid @Model.DarkColor; padding: 0px; background-color: @Model.LightColor; color: @Model.DarkColor;">
         <div class="header" style="color: @Model.LightColor; background-color: @Model.DarkColor; padding: 16px;">
             <h1 style="font-weight: bold;"><img src="@Model.FaviconUrl" style="height: 1em; vertical-align: middle; margin-right: 8px; background-color: @Model.PopColor; border-radius: 9999px; padding: 4px;">@Model.Subject</h1>
-            Details about us, booking, volunteering, and all future events at <a href="@Model.SeriesWebsite" style="color: @Model.LightColor; white-space: nowrap;">@Model.SeriesWebsite.Replace("https://","").Replace("http://","")</a>.
+            Details about us, booking, volunteering, and all future events at <a href="@Model.SeriesWebsite" style="color: @Model.PopColor; white-space: nowrap;">@Model.SeriesWebsite.Replace("https://","").Replace("http://","")</a>.
             These are our <b>@DateTime.Now.ToString("MMMM, yyyy")</b> events:
             <br>
         </div>
@@ -50,9 +50,9 @@
                     @FormatTime(ev.startLocal) to @if(!endsSameDay) { @Raw(FormatDate(ev.endLocal))<text>,</text> } @FormatTime(ev.endLocal)
                 </div>
 
-                <div><span class="label" style="font-weight: bold;">Where:</span> <a href="https://www.google.com/maps/search/?api=1&query=@System.Net.WebUtility.UrlEncode(ev.location)" style="color: @Model.DarkColor; white-space: nowrap;">@ev.location</a></div>
+                <div><span class="label" style="font-weight: bold;">Where:</span> <a href="https://www.google.com/maps/search/?api=1&query=@System.Net.WebUtility.UrlEncode(ev.location)" style="color: @Model.DarkColor;">@ev.location</a></div>
                 <div class="label" style="font-weight: bold;">Details:</div>
-                <div class="event-description" style="margin-left: 10px;">@Raw(ev.description.Replace("\n", "<br>").Replace("<a ", $"<a style='color:{Model.DarkColor};white-space:nowrap;' "))</div>
+                <div class="event-description" style="margin-left: 10px;">@Raw(ev.description.Replace("\n", "<br>").Replace("<a ", $"<a style='color:{Model.DarkColor};overflow-wrap:anywhere;' "))</div>
             </div>
         }
         <div class="footer" style="color: @Model.LightColor; background-color: @Model.DarkColor; padding: 16px; font-size: 14px;">
