@@ -33,7 +33,7 @@
     <div class="email-wrapper" style="border: 20px solid @Model.DarkColor; padding: 0px; background-color: @Model.LightColor; color: @Model.DarkColor;">
         <div class="header" style="color: @Model.LightColor; background-color: @Model.DarkColor; padding: 16px;">
             <h1 style="font-weight: bold;"><img src="@Model.FaviconUrl" style="height: 1em; vertical-align: middle; margin-right: 8px; background-color: @Model.PopColor; border-radius: 9999px; padding: 4px;">@Model.Subject</h1>
-            Details about us, booking, volunteering, and all future events at <a href="@Model.SeriesWebsite" style="color: @Model.PopColor; white-space: nowrap;">@Model.SeriesWebsite.Replace("https://","").Replace("http://","")</a>.
+            Details about us, booking, volunteering, and all future events at <a href="@Model.SeriesWebsite" style="text-decoration: underline; text-decoration-color: @Model.PopColor; color: @Model.PopColor; white-space: nowrap;">@Model.SeriesWebsite.Replace("https://","").Replace("http://","")</a>.
             These are our <b>@DateTime.Now.ToString("MMMM, yyyy")</b> events:
             <br>
         </div>
@@ -50,15 +50,15 @@
                     @FormatTime(ev.startLocal) to @if(!endsSameDay) { @Raw(FormatDate(ev.endLocal))<text>,</text> } @FormatTime(ev.endLocal)
                 </div>
 
-                <div><span class="label" style="font-weight: bold;">Where:</span> <a href="https://www.google.com/maps/search/?api=1&query=@System.Net.WebUtility.UrlEncode(ev.location)" style="color: @Model.DarkColor;">@ev.location</a></div>
+                <div><span class="label" style="font-weight: bold;">Where:</span> <a href="https://www.google.com/maps/search/?api=1&query=@System.Net.WebUtility.UrlEncode(ev.location)" style="text-decoration: underline; text-decoration-color: @Model.PopColor; color: @Model.DarkColor;">@ev.location</a></div>
                 <div class="label" style="font-weight: bold;">Details:</div>
-                <div class="event-description" style="margin-left: 10px;">@Raw(ev.description.Replace("\n", "<br>").Replace("<a ", $"<a style='color:{Model.DarkColor};overflow-wrap:anywhere;' "))</div>
+                <div class="event-description" style="margin-left: 10px;">@Raw(ev.description.Replace("\n", "<br>").Replace("<a ", $"<a style='text-decoration:underline;text-decoration-color:{Model.PopColor};color:{Model.DarkColor};overflow-wrap:anywhere;' "))</div>
             </div>
         }
         <div class="footer" style="color: @Model.LightColor; background-color: @Model.DarkColor; padding: 16px; font-size: 14px;">
-            Email sent by an <a href="https://github.com/blackboxlogic/CommonFloorContra.Dance" style="color: @Model.LightColor;  white-space: nowrap;">unsupervised robot</a> (not self aware, no reasoning skill). Problem? Suggestion? Reply and a human will see it.
+            Email sent by an <a href="https://github.com/blackboxlogic/CommonFloorContra.Dance" style="text-decoration: underline; text-decoration-color: @Model.PopColor; color: @Model.LightColor;  white-space: nowrap;">unsupervised robot</a> (not self aware, no reasoning skill). Problem? Suggestion? Reply and a human will see it.
             <br><span>Get all <i>our events</i> on <i>your calendar</i> (they'll stay updated <i>by magic</i>):</span>
-            <a href="https://calendar.google.com/calendar/render?cid=@System.Net.WebUtility.UrlEncode(Model.CalendarUrl)" style="color: @Model.LightColor;  white-space: nowrap;">Google</a>&nbsp;or&nbsp;<a href="@Model.CalendarUrl" style="color: @Model.LightColor;  white-space: nowrap;">Outlook/Apple</a>.
+            <a href="https://calendar.google.com/calendar/render?cid=@System.Net.WebUtility.UrlEncode(Model.CalendarUrl)" style="text-decoration: underline; text-decoration-color: @Model.PopColor; color: @Model.LightColor;  white-space: nowrap;">Google</a>&nbsp;or&nbsp;<a href="@Model.CalendarUrl" style="text-decoration: underline; text-decoration-color: @Model.PopColor; color: @Model.LightColor;  white-space: nowrap;">Outlook/Apple</a>.
         </div>
     </div>
     </body>
